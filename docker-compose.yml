@@ -1,0 +1,67 @@
+
+3. Guardar como `README.md` dentro de `cybershield-suite`.
+
+---
+
+### 2.4 `docker-compose.yml`
+1. Nuevo Bloc de notas.  
+2. Copia:
+
+```yaml
+version: "3.9"
+services:
+  backend:
+    build: ./backend
+    container_name: cybershield_backend
+    env_file: .env
+    depends_on:
+      - postgres
+      - redis
+      - elasticsearch
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend:/app
+    networks:
+      - cybershield_net
+
+  frontend:
+    build: ./frontend
+    container_name: cybershield_frontend
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+    networks:
+      - cybershield_net
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - ./infra/postgres_data:/var/lib/postgresql/data
+    networks:
+      - cybershield_net
+
+  redis:
+    image: redis:7
+    networks:
+      - cybershield_net
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.14.3
+    environment:
+      - discovery.type=single-node
+    ports:
+      - "9200:9200"
+    volumes:
+      - ./infra/elasticsearch_data:/usr/share/elasticsearch/data
+    networks:
+      - cybershield_net
+
+networks:
+  cybershield_net:
+    driver: bridge

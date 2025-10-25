@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.env
+venv/
+.envrc
+
+# Node / React
+node_modules/
+build/
+dist/
+
+# Go
+bin/
+*.exe
+
+# Docker / Logs
+*.log
+*.pid
+*.sock
+*.db
+.env
+
+# OS
+.DS_Store
+Thumbs.db
